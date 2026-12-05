@@ -8,7 +8,6 @@ class Book {
         this._borrowedByUserId = borrowedByUserId;
     }
     isVacant() {
-        console.log(`Book is on ${this._shelfNumber}`);
          return this._shelfNumber !== null && this._borrowedByUserId === null; 
          
     }
@@ -16,16 +15,27 @@ class Book {
     getRent(id){
         this._shelfNumber = null;
         this._borrowedByUserId = id;
-        console.log(`Book is reading by ${this.borrowedByUserId}`);
+        
     }
 }
 
+
+class User {
+  constructor(id, name, surname, address) {
+    this._id = id;
+    this._name = name;
+    this._surname = surname;
+    this._address = address;
+  }
+
+  getFullName() {
+    return `ID: ${this._id} — ${this._name} ${this._surname}`;
+  }
+}
 const book = new Book("Автор", "Название", 2024, 300, 12);
+const user = new User(42, "Анна", "Иванова", "Киев");
 
 console.log(book.isVacant()); // true
-
-book.getRent(42);
-
-console.log(book._shelfNumber);       // null
-console.log(book._borrowedByUserId);  // 42
-console.log(book.isVacant());         // false
+console.log(book.getRent(user._id)); // true
+console.log(book.isVacant()); // false
+console.log(user.getFullName()); // ID: 42 — Анна Иванова
